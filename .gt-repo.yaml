@@ -15,7 +15,7 @@
 # this file stops tracking gt, which is why sync removes the ones that merely
 # restate it. Run 'gt repo config' to see the resolved spec, defaults included.
 
-gt_version: 1.3.0
+gt_version: 5.2.0
 dependabot:
   - ecosystem: github-actions
     directory: /
@@ -27,6 +27,13 @@ dependabot:
       workspace ROOT: per-member entries for /page and /worker would edit only
       those package.json files, leave the root lockfile stale, and every PR
       would fail a frozen-lockfile install.
+dependabot_auto_merge:
+  enabled: true
+gt_bot_app:
+  client_id: Iv23liDpSHJ19WScANhT
+  id: 4937364
+lydite:
+  exempt_dependency_bumps: false
 pipeline:
   ci:
     stages:

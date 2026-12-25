@@ -1,0 +1,22 @@
+components:
+  # The suite is declared on worker/test, not worker: lydite installs for a
+  # directory that holds a package.json, and refuses the pnpm 10 this repository
+  # pins. The command brings that pnpm itself.
+  - name: worker-tests
+    dir: worker/test
+    command:
+      - sh
+      - -c
+      - cd "$(git rev-parse --show-toplevel)/worker" && npx --yes pnpm@10.12.1 install --frozen-lockfile --filter @wardnet/status-worker && npx --yes pnpm@10.12.1 test
+    lang: typescript
+
+  - name: worker
+    dir: worker
+    lang: typescript
+
+  # No suite here: page depends on @wardnet packages from GitHub Packages, which
+  # lydite's runner has no token for. .github/workflows/ci-test.yml runs its
+  # tests.
+  - name: page
+    dir: page
+    lang: typescript
