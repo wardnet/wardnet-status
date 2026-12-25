@@ -76,5 +76,5 @@ pnpm type-check
 topology.yaml    what to monitor (runtime data)
 worker/          prober DOs, evaluator, incidents, notifiers, JSON API
 page/            status page SPA (+ MSW mocks for offline dev)
-docs/adr/        decisions
+docs/            architecture, threat model and decisions (adr/)
 ```
