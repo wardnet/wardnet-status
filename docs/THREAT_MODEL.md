@@ -91,6 +91,7 @@ with `internal error` and logs the cause (`worker/src/api.ts`).
 | Checks may use plain HTTP, so somebody on the network path could fake a result | the harm is a wrong status | a check never carries a credential |
 | CI runs the owner's own tools, `gt` and `lydite`, at moving versions | they have the same owner as this repository | the owner stays the same, and every third-party action or download is pinned |
 | Dependabot's minor and patch updates merge unread | the waiting period gives time to notice a compromised release | the waiting period and the passing checks stay, and a major update needs a person |
+| Once added, a dependency is trusted in every job, its install scripts included, even where a job publishes or signs | adding a dependency means vetting it | it was vetted when it was added |
 
 ## Judging a finding
 
